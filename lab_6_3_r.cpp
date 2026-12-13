@@ -20,26 +20,26 @@ void Create(int* a, const int size, const int Low, const int High, int i)
 	}
 }
 
-void Min(int* a, const int size, int& min, int& imin, int j)
+void Max(int* a, const int size, int& max, int& imax, int j)
 {
-	if (min < a[j])
+	if (max < a[j])
 	{
-		min = a[j];
-		imin = j;
+		max = a[j];
+		imax = j;
 	}
 	if (j < size - 1)
 	{
-		return Min(a, size, min, imin, j + 1);
+		return Max(a, size, max, imax, j + 1);
 	}
 }
 
 void Sort(int* a, const int size, int i)
 {
-	int min = a[i];
-	int imin = i;
-	Min(a, size, min, imin, i + 1);
-	a[imin] = a[i];
-	a[i] = min;
+	int max = a[i];
+	int imax = i;
+	Max(a, size, max, imax, i + 1);
+	a[imax] = a[i];
+	a[i] = max;
 
 	if (i < size - 2) {
 		return Sort(a, size, i + 1);
@@ -47,27 +47,27 @@ void Sort(int* a, const int size, int i)
 }
 
 template <typename T>
-void Min(T* b, const int size, T& min, int& imin, int j)
+void Max(T* b, const int size, T& max, int& imax, int j)
 {
-	if (min < b[j])
+	if (max < b[j])
 	{
-		min = b[j];
-		imin = j;
+		max = b[j];
+		imax = j;
 	}
 	if (j < size - 1)
 	{
-		return Min<T>(b, size, min, imin, j + 1);
+		return Max<T>(b, size, max, imax, j + 1);
 	}
 }
 
 template <typename T>
 void Sort(T* b, const int size, int i)
 {
-	T min = b[i];
-	int imin = i;
-	Min<T>(b, size, min, imin, i + 1);
-	b[imin] = b[i];
-	b[i] = min;
+	T max = b[i];
+	int imax = i;
+	Max<T>(b, size, max, imax, i + 1);
+	b[imax] = b[i];
+	b[i] = max;
 
 	if (i < size - 2) {
 		return Sort<T>(b, size, i + 1);
